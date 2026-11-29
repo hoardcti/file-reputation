@@ -1,0 +1,184 @@
+{
+  "hashes": {
+    "sha256": "b024ddd7d55bc3fb510b60c260bdf65f50dc1ad3fad4c2a6d3d5c98fd0446bb3",
+    "sha1": "9c813ef4fa280dd28f62ff17664c8c3fd23af714",
+    "md5": "151b3e325c610504909c3ebce477e4a8",
+    "sha3_384": "39b77c3e5c16847824141eabd550c645315eb3a0eed04fdd7f678d652b33142d2d76decf63be3fa5e763a6cdc23abcd2",
+    "tlsh": "T111947BADEB8411F8E977E178C947960BF2F274484130AB1F17B54AA21F73266E93E305",
+    "imphash": "1e7f8626739842a1678589d4bb2c2fef",
+    "telfhash": null,
+    "gimphash": null,
+    "ssdeep": "12288:9c2HVSKFXiZ7Cel9ntlxK8AcVZA+qrMmbYe:91U9lQ+VZF2Mmb9"
+  },
+  "file_metadata": {
+    "names": [
+      "b024ddd7d55bc3fb510b60c260bdf65f50dc1ad3fad4c2a6d3d5c98fd0446bb3.bin"
+    ],
+    "mime_type": "application/vnd.microsoft.portable-executable",
+    "type": "exe",
+    "size": 440320,
+    "format": "PE",
+    "arch": "AMD64",
+    "info": null,
+    "magika": "pebin",
+    "trid": [
+      "33.1% (.EXE) Win64 Executable (generic) (6522\/11\/2)",
+      "25.6% (.EXE) Win16 NE executable (generic) (5038\/12\/1)",
+      "10.4% (.ICL) Windows Icons Library (generic) (2059\/9)",
+      "10.3% (.EXE) OS\/2 Executable (generic) (2029\/13)",
+      "10.1% (.EXE) Generic Win\/DOS Executable (2002\/3)"
+    ],
+    "file_information": null,
+    "ole_information": []
+  },
+  "intelligence": {
+    "signature": "RevStealer",
+    "tags": [
+      "exe",
+      "REF2859",
+      "REVSTEALER",
+      "SetupCenter",
+      "stealer"
+    ],
+    "yara_rules": [
+      {
+        "rule_name": "exploit_any_poppopret",
+        "author": "Jeff White [karttoon@gmail.com] @noottrak",
+        "description": "Identify POP -\u003e POP -\u003e RET opcodes for quick ROP Gadget creation in target binaries.",
+        "reference": null
+      },
+      {
+        "rule_name": "REVSTEALER_x64_Core_SetupCenter",
+        "author": "Harper Johns",
+        "description": "REVSTEALER x64 core: tag%3 string-descriptor dispatcher, EOF-watermark token prompt, masked ChaCha20 constants, host:port parser",
+        "reference": "https://www.elastic.co/security-labs/threat-command/revstealer-credential-harvesting-infostealer"
+      },
+      {
+        "rule_name": "VECT_Ransomware",
+        "author": "Mustafa Bakhit",
+        "description": "Detects activity associated with VECT ransomware. This includes registry modifications and deletions, execution of system and defense-evasion commands, suspicious API usage, mutex creation, file and memory manipulation, ransomware note generation, anti-debugging and anti-analysis techniques, and embedded cryptographic constants (SHA256) characteristic of this malware family. Designed for threat intelligence and malware detection environments.",
+        "reference": null
+      }
+    ],
+    "comments": [
+      {
+        "id": "537583",
+        "date_added": "2026-11-29 08:13:36",
+        "twitter_handle": null,
+        "display_name": null,
+        "comment": "REVSTEALER core (original PE file), matched by YARA REVSTEALER_x64_Core_SetupCenter. Static config extraction: C2 registry.grove-canvas[.]work:443; the Polygon contract and Telegraph page named in the config both decrypt to the same C2 (read 2026-11-29). Domain registered 2026-11-23 (Dynadot, Cloudflare name servers). Static analysis only, C2 never contacted. IOCs: https://github.com/harperjohnsai/detections/tree/main/iocs/2026-11-revstealer-setup-center - More research: youtube.com/@HarperJohnsAI - Harper Johns"
+      }
+    ],
+    "vendor_intel": {
+      "ANY.RUN": [
+        {
+          "malware_family": null,
+          "verdict": "No threats detected",
+          "file_name": "exe",
+          "date": "2026-11-29 08:22:26",
+          "analysis_url": "https:\/\/app.any.run\/tasks\/8b1b56ec-f60c-4053-9cdb-827935e9f86a",
+          "tags": []
+        }
+      ],
+      "CERT-PL_MWDB": {
+        "detection": null,
+        "link": "https:\/\/mwdb.cert.pl\/sample\/b024ddd7d55bc3fb510b60c260bdf65f50dc1ad3fad4c2a6d3d5c98fd0446bb3\/"
+      },
+      "FileScan-IO": {
+        "verdict": null,
+        "threatlevel": null,
+        "confidence": null,
+        "report_link": "https:\/\/www.filescan.io\/uploads\/6b0bded3514261c8b8331d16\/reports\/\/overview"
+      },
+      "Intezer": {
+        "verdict": "suspicious",
+        "family_name": null,
+        "analysis_url": "https:\/\/analyze.intezer.com\/analyses\/b8c5c97f-2c3d-4adc-b1aa-6fa17cabc7fe?utm_source=MalwareBazaar"
+      },
+      "Kaspersky": {
+        "verdict": "NotCategorized",
+        "file_type": null,
+        "first_seen": "",
+        "last_seen": "",
+        "hitscount": 0,
+        "report_link": "https:\/\/opentip.kaspersky.com\/b024ddd7d55bc3fb510b60c260bdf65f50dc1ad3fad4c2a6d3d5c98fd0446bb3\/results?tab=lookup",
+        "detections": []
+      },
+      "ReversingLabs": {
+        "threat_name": "Win64.Infostealer.Genericml",
+        "status": "MALICIOUS",
+        "first_seen": "2026-11-23 22:59:53",
+        "scanner_count": "37",
+        "scanner_match": "30",
+        "scanner_percent": "81.08"
+      },
+      "Spamhaus_HBL": [
+        {
+          "detection": "suspicious",
+          "link": "https:\/\/www.spamhaus.org\/hbl\/"
+        }
+      ],
+      "Triage": {
+        "malware_family": null,
+        "score": "3",
+        "link": "https:\/\/tria.ge\/reports\/261129-j42faswx8p\/",
+        "tags": [],
+        "signatures": [],
+        "malware_config": []
+      },
+      "UnpacMe": [
+        {
+          "sha256_hash": "b024ddd7d55bc3fb510b60c260bdf65f50dc1ad3fad4c2a6d3d5c98fd0446bb3",
+          "md5_hash": "151b3e325c610504909c3ebce477e4a8",
+          "sha1_hash": "9c813ef4fa280dd28f62ff17664c8c3fd23af714",
+          "detections": [],
+          "link": "https:\/\/www.unpac.me\/results\/f8dc8e9b-03e6-4224-8822-49da3abe31d5\/"
+        }
+      ],
+      "YOROI_YOMI": {
+        "detection": "Malicious File",
+        "score": "0.84"
+      },
+      "vxCube": {
+        "verdict": "malware1",
+        "maliciousness": "81",
+        "behaviour": [
+          {
+            "threat_level": "malicious",
+            "rule": "Deleting of the original file"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating synchronization primitives"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "DNS request"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Connection attempt"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Sending a custom TCP request"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Sending an HTTP GET request"
+          }
+        ]
+      }
+    }
+  },
+  "submission": {
+    "reporter": "harperjohns",
+    "anonymous": false,
+    "origin_country": "ES"
+  },
+  "sources": [
+    "MalwareBazaar (abuse.ch)"
+  ],
+  "first_seen": "2026-11-29T08:13:29Z",
+  "last_seen": null
+}
