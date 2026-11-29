@@ -1,0 +1,211 @@
+{
+  "hashes": {
+    "sha256": "912312cc9d371074a5f350603da289cdf5f3b098bb8eb4595455cfb004b33005",
+    "sha1": "0a8986739b1d859e812dc023cc3e73f6a26418ea",
+    "md5": "09f572923554cfd66251a0e32785166f",
+    "sha3_384": "0dce6356ec042719c9cc4fb80e8934b891be8557cc35090f5ced00eabb3a06ba4b04d245663b7d47c8a80e791cbfbf8c",
+    "tlsh": "T185257C10B2A352D6E036553ED5CEAA17B9B2BC145AE4DF7B1A408FC23AD3320275B357",
+    "imphash": "",
+    "telfhash": null,
+    "gimphash": null,
+    "ssdeep": "12288:0TL2QwIcXrNP76BmenSkQJ28uCpkOjMjjKGfaDmOaB0ZR9G:w8IcSHl8uU5wpQmOm0v9G"
+  },
+  "file_metadata": {
+    "names": [
+      "msu_embedded_912312cc.exe"
+    ],
+    "mime_type": "application/vnd.microsoft.portable-executable",
+    "type": "exe",
+    "size": 964462,
+    "format": "PE",
+    "arch": "AMD64",
+    "info": null,
+    "magika": "pebin",
+    "trid": [
+      "44.6% (.EXE) Win64 Executable (generic) (6522\/11\/2)",
+      "14.0% (.ICL) Windows Icons Library (generic) (2059\/9)",
+      "13.8% (.EXE) OS\/2 Executable (generic) (2029\/13)",
+      "13.7% (.EXE) Generic Win\/DOS Executable (2002\/3)",
+      "13.6% (.EXE) DOS Executable (generic) (2000\/1)"
+    ],
+    "file_information": null,
+    "ole_information": []
+  },
+  "intelligence": {
+    "signature": null,
+    "tags": [
+      "exe"
+    ],
+    "yara_rules": [
+      {
+        "rule_name": "exploit_any_poppopret",
+        "author": "Jeff White [karttoon@gmail.com] @noottrak",
+        "description": "Identify POP -\u003e POP -\u003e RET opcodes for quick ROP Gadget creation in target binaries.",
+        "reference": null
+      },
+      {
+        "rule_name": "pe_no_import_table",
+        "author": null,
+        "description": "Detect pe file that no import table",
+        "reference": null
+      },
+      {
+        "rule_name": "Sus_CMD_Powershell_Usage",
+        "author": "XiAnzheng",
+        "description": "May Contain(Obfuscated or no) Powershell or CMD Command that can be abused by threat actor(can create FP)",
+        "reference": null
+      },
+      {
+        "rule_name": "VECT_Ransomware",
+        "author": "Mustafa Bakhit",
+        "description": "Detects activity associated with VECT ransomware. This includes registry modifications and deletions, execution of system and defense-evasion commands, suspicious API usage, mutex creation, file and memory manipulation, ransomware note generation, anti-debugging and anti-analysis techniques, and embedded cryptographic constants (SHA256) characteristic of this malware family. Designed for threat intelligence and malware detection environments.",
+        "reference": null
+      }
+    ],
+    "vendor_intel": {
+      "ANY.RUN": [
+        {
+          "malware_family": "vidar",
+          "verdict": "Malicious activity",
+          "file_name": "msu_embedded_912312cc.exe",
+          "date": "2026-11-25 18:45:31",
+          "analysis_url": "https:\/\/app.any.run\/tasks\/9bc23015-e215-4c8c-b806-5a64e4dae764",
+          "tags": [
+            "telegram",
+            "stealer",
+            "vidar",
+            "torg",
+            "evasion"
+          ]
+        }
+      ],
+      "CERT-PL_MWDB": {
+        "detection": null,
+        "link": "https:\/\/mwdb.cert.pl\/sample\/912312cc9d371074a5f350603da289cdf5f3b098bb8eb4595455cfb004b33005\/"
+      },
+      "FileScan-IO": {
+        "verdict": "NO_THREAT",
+        "threatlevel": "0.25",
+        "confidence": "1.0",
+        "report_link": "https:\/\/www.filescan.io\/uploads\/6b0b3f094f3eeb0b0cc57cd2\/reports\/9c6c2533-803f-4694-a3f7-9b4eb8509989\/overview"
+      },
+      "Intezer": {
+        "verdict": "malicious",
+        "family_name": "Vidar",
+        "analysis_url": "https:\/\/analyze.intezer.com\/analyses\/2f91b1fc-7a23-493f-a0fd-00298e6bf2f2?utm_source=MalwareBazaar"
+      },
+      "ReversingLabs": {
+        "threat_name": "Win64.Trojan.Vidar",
+        "status": "MALICIOUS",
+        "first_seen": "2026-11-28 20:52:47",
+        "scanner_count": "37",
+        "scanner_match": "22",
+        "scanner_percent": "59.46"
+      },
+      "Spamhaus_HBL": [
+        {
+          "detection": "suspicious",
+          "link": "https:\/\/www.spamhaus.org\/hbl\/"
+        }
+      ],
+      "Triage": {
+        "malware_family": null,
+        "score": "9",
+        "link": "https:\/\/tria.ge\/reports\/261128-znvktahs2m\/",
+        "tags": [
+          "defense_evasion",
+          "discovery"
+        ],
+        "signatures": [
+          {
+            "signature": "Enumerates VirtualBox registry keys",
+            "score": "9"
+          },
+          {
+            "signature": "Identifies VirtualBox via ACPI registry values (likely anti-VM)",
+            "score": "9"
+          },
+          {
+            "signature": "Looks for VirtualBox Guest Additions in registry",
+            "score": "9"
+          },
+          {
+            "signature": "Looks for VMWare Tools registry key",
+            "score": "8"
+          },
+          {
+            "signature": "Checks BIOS information in registry",
+            "score": "7"
+          },
+          {
+            "signature": "Checks system information in the registry",
+            "score": "5"
+          },
+          {
+            "signature": "Checks for VirtualBox DLLs, possible anti-VM trick",
+            "score": "4"
+          },
+          {
+            "signature": "Reads the TCP\/IP host and domain name from the registry",
+            "score": "3"
+          },
+          {
+            "signature": "Enumerates system info in registry",
+            "score": null
+          },
+          {
+            "signature": "Suspicious behavior: EnumeratesProcesses",
+            "score": null
+          }
+        ],
+        "malware_config": []
+      },
+      "UnpacMe": [
+        {
+          "sha256_hash": "912312cc9d371074a5f350603da289cdf5f3b098bb8eb4595455cfb004b33005",
+          "md5_hash": "09f572923554cfd66251a0e32785166f",
+          "sha1_hash": "0a8986739b1d859e812dc023cc3e73f6a26418ea",
+          "detections": [],
+          "link": "https:\/\/www.unpac.me\/results\/7ceb18c4-c134-4dd2-9085-fdca1bc4ab87\/"
+        }
+      ],
+      "VMRay": {
+        "verdict": "malicious",
+        "malware_family": "PolyJunk",
+        "report_link": "https:\/\/www.vmray.com\/analyses\/_mb\/912312cc9d37\/report\/overview.html"
+      },
+      "YOROI_YOMI": {
+        "detection": "Suspicious File",
+        "score": "0.64"
+      },
+      "vxCube": {
+        "verdict": "malware2",
+        "maliciousness": "100",
+        "behaviour": [
+          {
+            "threat_level": "neutral",
+            "rule": "Creating a window"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Sending a custom TCP request"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Launching a service"
+          }
+        ]
+      }
+    }
+  },
+  "submission": {
+    "reporter": "burger403",
+    "anonymous": false,
+    "origin_country": "DE"
+  },
+  "sources": [
+    "MalwareBazaar (abuse.ch)"
+  ],
+  "first_seen": "2026-11-28T20:51:47Z",
+  "last_seen": "2026-11-28T21:25:06Z"
+}

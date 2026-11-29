@@ -1,0 +1,537 @@
+{
+  "hashes": {
+    "sha256": "d273dc11e8913938df75e700065edff6d8606f3adfb251c08e4ab506a162b5cc",
+    "sha1": "0588d44e7d334b9f486cd75b4d5d7ea159c493e5",
+    "md5": "674bfb26e329174936f0b2b8926a18ca",
+    "sha3_384": "420399f641fe2a9411f99b2fdcab824cc8e17b23c44eea7db76b7bdb2dd90ac2d6fc7905f6ebd9b62073fa857c417180",
+    "tlsh": "T11AE55A543BF85E32E17BD6B395B0545263F0F82AF363EB0B6181677E1C93B4098426A7",
+    "imphash": "f34d5f2d4577ed6d9ceec516c1f5a744",
+    "telfhash": null,
+    "gimphash": null,
+    "ssdeep": "49152:bv7I22SsaNYfdPBldt698dBcjHekzhZYsmoGdGFTHHB72eh2NT:bvE22SsaNYfdPBldt6+dBcjHekzziW"
+  },
+  "file_metadata": {
+    "names": [
+      "1.exe"
+    ],
+    "mime_type": "application/vnd.microsoft.portable-executable",
+    "type": "exe",
+    "size": 3266048,
+    "format": "PE",
+    "arch": "I386",
+    "info": null,
+    "magika": "pebin",
+    "trid": [
+      "60.7% (.EXE) Generic CIL Executable (.NET, Mono, etc.) (73123\/4\/13)",
+      "13.7% (.EXE) Microsoft Visual C++ compiled executable (generic) (16529\/12\/5)",
+      "5.4% (.DLL) Win32 Dynamic Link Library (generic) (6578\/25\/2)",
+      "5.4% (.EXE) Win64 Executable (generic) (6522\/11\/2)",
+      "4.1% (.EXE) Win16 NE executable (generic) (5038\/12\/1)"
+    ],
+    "file_information": null,
+    "ole_information": []
+  },
+  "intelligence": {
+    "signature": "QuasarRAT",
+    "tags": [
+      "exe",
+      "QuasarRAT"
+    ],
+    "yara_rules": [
+      {
+        "rule_name": "BLOWFISH_Constants",
+        "author": "phoul (@phoul)",
+        "description": "Look for Blowfish constants",
+        "reference": null
+      },
+      {
+        "rule_name": "CP_Script_Inject_Detector",
+        "author": "DiegoAnalytics",
+        "description": "Detects attempts to inject code into another process across PE, ELF, Mach-O binaries",
+        "reference": null
+      },
+      {
+        "rule_name": "data_manipulation",
+        "author": "Serhii Kocherhan",
+        "description": "Detects data manipulation routines including XOR encoding, Base64 references, and RC4 PRGA encryption",
+        "reference": null
+      },
+      {
+        "rule_name": "DetectEncryptedVariants",
+        "author": "Zinyth",
+        "description": "Detects 'encrypted' in ASCII, Unicode, base64, or hex-encoded",
+        "reference": null
+      },
+      {
+        "rule_name": "Detect_PowerShell_Obfuscation",
+        "author": "daniyyell",
+        "description": "Detects obfuscated PowerShell commands commonly used in malicious scripts.",
+        "reference": null
+      },
+      {
+        "rule_name": "exploit_any_poppopret",
+        "author": "Jeff White [karttoon@gmail.com] @noottrak",
+        "description": "Identify POP -\u003e POP -\u003e RET opcodes for quick ROP Gadget creation in target binaries.",
+        "reference": null
+      },
+      {
+        "rule_name": "FreddyBearDropper",
+        "author": "Dwarozh Hoshiar",
+        "description": "Freddy Bear Dropper is dropping a malware through base63 encoded powershell scrip.",
+        "reference": null
+      },
+      {
+        "rule_name": "INDICATOR_SUSPICIOUS_Binary_References_Browsers",
+        "author": "ditekSHen",
+        "description": "Detects binaries (Windows and macOS) referencing many web browsers. Observed in information stealers.",
+        "reference": null
+      },
+      {
+        "rule_name": "INDICATOR_SUSPICIOUS_EXE_NoneWindowsUA",
+        "author": "ditekSHen",
+        "description": "Detects Windows executables referencing non-Windows User-Agents",
+        "reference": null
+      },
+      {
+        "rule_name": "INDICATOR_SUSPICIOUS_GENInfoStealer",
+        "author": "ditekSHen",
+        "description": "Detects executables containing common artifacts observed in infostealers",
+        "reference": null
+      },
+      {
+        "rule_name": "Lumma_Stealer_Detection",
+        "author": "ashizZz",
+        "description": "Detects a specific Lumma Stealer malware sample using unique strings and behaviors",
+        "reference": "https://seanthegeek.net/posts/compromized-store-spread-lumma-stealer-using-fake-captcha/"
+      },
+      {
+        "rule_name": "MALWARE_Win_QuasarStealer",
+        "author": "ditekshen",
+        "description": "Detects Quasar infostealer",
+        "reference": null
+      },
+      {
+        "rule_name": "MAL_QuasarRAT_May19_1",
+        "author": null,
+        "description": "Detects QuasarRAT malware",
+        "reference": null
+      },
+      {
+        "rule_name": "MAL_QuasarRAT_May19_1",
+        "author": "Florian Roth (Nextron Systems)",
+        "description": "Detects QuasarRAT malware",
+        "reference": "https://blog.ensilo.com/uncovering-new-activity-by-apt10"
+      },
+      {
+        "rule_name": "MAL_QuasarRAT_May19_1_RID2E1E",
+        "author": "Florian Roth",
+        "description": "Detects QuasarRAT malware",
+        "reference": "https://blog.ensilo.com/uncovering-new-activity-by-apt10"
+      },
+      {
+        "rule_name": "MD5_Constants",
+        "author": "phoul (@phoul)",
+        "description": "Look for MD5 constants",
+        "reference": null
+      },
+      {
+        "rule_name": "Multifamily_RAT_Detection",
+        "author": "Lucas Acha (https://www.lukeacha.com)",
+        "description": "Generic detection for multiple RAT families, PUPs, packers and suspicious executables. NOTE: This rule may produce false positives. Updated May 2026 to reduce False Positives.",
+        "reference": null
+      },
+      {
+        "rule_name": "NET",
+        "author": "malware-lu",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "NETexecutableMicrosoft",
+        "author": "malware-lu",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "pe_imphash",
+        "author": null,
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "quasarrat",
+        "author": "jeFF0Falltrades",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "quasarrat_kingrat",
+        "author": "jeFF0Falltrades",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "RANSOMWARE",
+        "author": "ToroGuitar",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "RC6_Constants",
+        "author": "chort (@chort0)",
+        "description": "Look for RC6 magic constants in binary",
+        "reference": "https://twitter.com/mikko/status/417620511397400576"
+      },
+      {
+        "rule_name": "RIPEMD160_Constants",
+        "author": "phoul (@phoul)",
+        "description": "Look for RIPEMD-160 constants",
+        "reference": null
+      },
+      {
+        "rule_name": "SHA1_Constants",
+        "author": "phoul (@phoul)",
+        "description": "Look for SHA1 constants",
+        "reference": null
+      },
+      {
+        "rule_name": "SHA512_Constants",
+        "author": "phoul (@phoul)",
+        "description": "Look for SHA384/SHA512 constants",
+        "reference": null
+      },
+      {
+        "rule_name": "Skystars_Malware_Imphash",
+        "author": "Skystars LightDefender",
+        "description": "imphash",
+        "reference": null
+      },
+      {
+        "rule_name": "Sus_CMD_Powershell_Usage",
+        "author": "XiAnzheng",
+        "description": "May Contain(Obfuscated or no) Powershell or CMD Command that can be abused by threat actor(can create FP)",
+        "reference": null
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_01656ed2",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT candidate detection using source-sample artifacts and compositional family indicators",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_0aa3c12e",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT namespace and capability detection with an original-sample indicator pathway",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_243ea4d3",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT family indicators and original MeridanBuilt installer artifacts",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_3545e3a5",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "Refined detection for file 5a0e7fd4d8cb6ad72c39b5c15803ed7ed4edb75aa91ee7ddd67c9b423792889f.exe",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_38a5e4f4",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "2652ae45-7df2-498a-987d-55c71b4b098d - QuasarRAT family indicators",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_45d08d5e",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "7db8b712-4386-4ac9-b287-b25e3d41c2de - file 0fdf8b638918ac7a04c36e6ea150548dcd245caa8674601c8a9d5905e77f9bc3.exe",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_56715ee4",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT family indicators and original-sample application markers",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_7be5de16",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT-associated protobuf-net dependency indicators",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_7ffab8cd",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "efe94d14-119e-4ace-a1fe-931ebff323b7 - file eba53e00228211485d5f29ec646f4e2a78b606b1a0516195a2e735649d419ede.exe",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_80086d5b",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT namespace, remote-control, and embedded dependency indicators",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_ab0ef916",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "QuasarRAT-associated Desktop Commander build and related Quasar client variants",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "VIGIA_QuasarRAT_f9d6a424",
+        "author": "VIG-IA - Cognitive Threat Intelligence System for Smart Territories and Tourism Sector",
+        "description": "Detects QuasarRAT variants using a version-independent Quasar.Common assembly indicator",
+        "reference": "https://vigia.bisite.es/"
+      },
+      {
+        "rule_name": "Windows_Generic_Threat_803feff4",
+        "author": "Elastic Security",
+        "description": null,
+        "reference": null
+      },
+      {
+        "rule_name": "WIN_Malware_Unknown_ForgeAuto_6717780a_Extrait",
+        "author": "Marjoriefort",
+        "description": "Detects Unknown (pe, etat extrait)",
+        "reference": null
+      },
+      {
+        "rule_name": "WIN_Malware_XWorm_ForgeAuto_6b06c990_Extrait",
+        "author": "Marjoriefort",
+        "description": "Detects XWorm (pe, etat extrait)",
+        "reference": null
+      },
+      {
+        "rule_name": "win_quasar_rat_client",
+        "author": "Matthew @ Embee_Research",
+        "description": "Detects strings present in Quasar Rat Samples.",
+        "reference": null
+      }
+    ],
+    "comments": [
+      {
+        "id": "537453",
+        "date_added": "2026-11-28 21:25:58",
+        "twitter_handle": null,
+        "display_name": null,
+        "comment": "RAT King Parser (https://github.com/jeFF0Falltrades/rat_king_parser) Output:\n\n{\n    \"sha256\": \"d273dc11e8913938df75e700065edff6d8606f3adfb251c08e4ab506a162b5cc\",\n    \"yara_possible_family\": \"quasarrat\",\n    \"key\": \"86fa56701b3e4d970d73b705df71d28e4b9c5b66fd40414bdaa2c1f74cd1cb9e\",\n    \"salt\": \"bfeb1e56fbcd973bb219022430a57843003d5644d21e62b9d4f180e7e6c33941\",\n    \"config\": {\n        \"obfuscated_key_1\": \"1.4.1\",\n        \"obfuscated_key_2\": \"99ok.studio:8080;www.99ok.studio:8080;\",\n        \"obfuscated_key_3\": 100,\n        \"obfuscated_key_4\": \"APPLICATIONDATA\",\n        \"obfuscated_key_5\": \"SubDir\",\n        \"obfuscated_key_6\": \"Client.exe\",\n        \"obfuscated_key_7\": true,\n        \"obfuscated_key_8\": true,\n        \"obfuscated_key_9\": \"3cb6f7ce-f521-4677-b078-01e1d892b28d\",\n        \"obfuscated_key_10\": \"dkmm\",\n        \"obfuscated_key_11\": true,\n        \"obfuscated_key_12\": true,\n        \"obfuscated_key_13\": \"71514463CA895B84E7E6B4A4FC68A8243476E095\",\n        \"obfuscated_key_14\": \"OK365 Client\",\n        \"obfuscated_key_15\": \"Logs\",\n        \"obfuscated_key_16\": \"q+/HcQwpX1OC83zXhlNDQZ1h5C9TXqmXhDlMtQbutiZnckjcIGXsbBpuuGmRE5hr31w8sKUhhiWe4a4oGRruZBMiVzqnjdCABbrZf3YjiN9hAXrauXglnAs4SExsLNplNwoFYgfX8u5mMrxu3PiR+wtuB6MdKECCQSjBGuU7fQSpcTwt9WNGtb2iTPCkydvfKW4IiB/u7Jrh8TUpFPvw6hS7m59Cq5xLY7ZtyDrXPDutuvl57bdTzfDrObK1cJ2uTRKxLr3AngezZqdPVl7g05By+98KzjQPCyxaVQAhcNbHv8leIWPivZyqwllmVzGEWYSapkBRlavy8Yl5SfNhcPmYhdE+PcrgIbcTFWFGeaYYVAMBAnsKR2WOgGK2JvNKDAw+ovruVnUejbGGm1UPlBmjMtHlXPTTkcsobxRQtklxTHRqrjwiJ22i3zj9iM6hadZIYMPrwGvcO3+EQUYttlJnxUlddPQs7cWSKIHfuzsCYXg2I9KBKNepYcEbEBIl+kphmoBC0bhv01s12ur1srs6KJKD158z1TNsgvHv6A/cxR0e7n1gFxpC5fxIfK7/cX1wTP4NSQlkvtO/9PAMuilaV5Kh9dKKfB8UDW/pQCY44SGUN7ZBh3c+/99uNeEpzK8dLrkRbyzf1qZVpOoh7qYyfZAfygRfipnGE/Kq7Jo=\",\n        \"obfuscated_key_17\": \"MIIE9DCCAtygAwIBAgIQAOxhYMYlyYpVm1Cphv6aizANBgkqhkiG9w0BAQ0FADAbMRkwFwYDVQQDDBBRdWFzYXIgU2VydmVyIENBMCAXDTI2MDUwNTE0NTM0MloYDzk5OTkxMjMxMjM1OTU5WjAbMRkwFwYDVQQDDBBRdWFzYXIgU2VydmVyIENBMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA9P1fP/qHzH5RbUrtq4DNkrglFPE8Cgtlqlwmf5Ewy7eplJu2h6y38dey4VofK248hVZSep6UwKZbPIRBMPuVPc63EKLk2oiUbZPwNhz/m7p03pX4/cUETtiRjVjktEosT4wA1zApgdH5uYv5cO1uZXdh8IweEUCA1SpKd7Va8tubfK0/8hW9Yv6OlwAV1RveZKw0BRjV048imut7DSy7Stzu/Ys3gCdpOr/2Fkj5rSYLl+jsD7JPuohuiAB9FoLSBjBkSzRJLV6EC9BbEdwY3gCsP4V/HTG1yPzpDZqGqDEkPhjPILtgKIjjNjGlJFOSWm0o4FkfDEVvCUDO97mD+wd8MwukIjM8Qybs2yuhUEZvsDUl2od3oYOgESBdNfMcHViTuit7d9ZqUD53qTaZZC7etpr0uZyR/iegfMhi585VC4uDR/hEj07cSuiq72v0W2BXl5qBMawm/wJ3MD2UJX8gKMXrXYxnPjmy3hwBmqsyhPKh8OlX9j7KiD6Fo+/iDRLBufDCfuR82obO9vM4cCugjeuMshA7b2uQzH+5zknz3rKRM7xukjSzMTRfP6Qi69Tdx3A7bGRqEQnIW3GG2OneA8Zaw9SZlmMevBXq79K0t2BXtMDhzNoNz3jWaT3kyXOaMiCkh2PXEctGEw9+qRiSDAyF03HFWsHBIJfr+B0CAwEAAaMyMDAwHQYDVR0OBBYEFOZhqOY72z7x84MkJwCujnFCW9kTMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQENBQADggIBAIm0X3WUYj4wAUlBrsjlegFZXjAi7ahUf+LXM3vglaZhRknso2hx1WVhoD2q0gZTbxtiHgGc40IcPNfPwQr6JDUoTaw/HIp67a+ZsAH38bR2W5SRf8lHPs6Qb0nYP7VNW5UV1fcZa1yVKbf6ixr2HsaK0RBH2jRDj9WHMq0lr0LMNv/30RejftxGiQa8WcHLKJWSNF09ViojruhpVISHJ9ycZYIGvK4O8JU3wTC/F0jkkwfcNgaqMALN8kG/R9U73WWtiQe8Oml0S/+BKgizsd51Su+s6+kZXLc2x0RmUDKW+5IER9RcQnbxNPpLxtdG/nRq6mHbhYCm3UBej3qHfOEwrxJi7qtSVt05AO/pwIYKkz+UWJ7eEjOgZhYZx551UxoEA5UoFkGf2fScjEhJuTz+KyoFbqI52DF8sVAXH29qzTsERQju00K/9jc5UV7V7sG3AtSqxjYtbtK6kshjV1keg6BuRGOhuRn/wRBAGAti3x4oh3dnBgS24YlWyqNsy/7rezgSfOG6EjH3XXSoxf9EyrWR5KWe5sd2RXqS37NY+6kysIdNepS/vIetcXlvRNB5fHIR5gCuNxc0e5/lk3i74XK39yzL2Z5t3VHqSyPTLEca/UWnTw2H2aJugcRgy0ABT86n3vQwKUV4WiIdsaxan5G1upAoDzqL9yRNjbmw\",\n        \"obfuscated_key_18\": false,\n        \"obfuscated_key_19\": true,\n        \"obfuscated_key_20\": \"\",\n        \"obfuscated_key_21\": \"\",\n        \"obfuscated_key_22\": true\n    }\n}"
+      }
+    ],
+    "vendor_intel": {
+      "ANY.RUN": [
+        {
+          "malware_family": "quasar",
+          "verdict": "Malicious activity",
+          "file_name": "1.exe",
+          "date": "2026-11-24 10:53:47",
+          "analysis_url": "https:\/\/app.any.run\/tasks\/54cca819-bdc0-4157-b565-99048edf2bb7",
+          "tags": [
+            "quasar",
+            "rat",
+            "stealer"
+          ]
+        }
+      ],
+      "CERT-PL_MWDB": {
+        "detection": "quasar",
+        "link": "https:\/\/mwdb.cert.pl\/sample\/d273dc11e8913938df75e700065edff6d8606f3adfb251c08e4ab506a162b5cc\/"
+      },
+      "FileScan-IO": {
+        "verdict": "MALICIOUS",
+        "threatlevel": "1.0",
+        "confidence": "1.0",
+        "report_link": "https:\/\/www.filescan.io\/uploads\/6b0b45d54f3eeb0b0cc5941c\/reports\/8807d238-2eb3-483b-bddf-5271dcc38066\/overview"
+      },
+      "Intezer": {
+        "verdict": "malicious",
+        "family_name": "Quasar RAT",
+        "analysis_url": "https:\/\/analyze.intezer.com\/analyses\/bc6ed7fe-8d74-41da-a422-ea79f4bcc1d1?utm_source=MalwareBazaar"
+      },
+      "Kaspersky": {
+        "verdict": "NotCategorized",
+        "file_type": null,
+        "first_seen": "",
+        "last_seen": "",
+        "hitscount": 0,
+        "report_link": "https:\/\/opentip.kaspersky.com\/d273dc11e8913938df75e700065edff6d8606f3adfb251c08e4ab506a162b5cc\/results?tab=lookup",
+        "detections": []
+      },
+      "ReversingLabs": {
+        "threat_name": "ByteCode-MSIL.Backdoor.Quasar",
+        "status": "MALICIOUS",
+        "first_seen": "2026-11-24 13:55:04",
+        "scanner_count": "37",
+        "scanner_match": "30",
+        "scanner_percent": "81.08"
+      },
+      "Spamhaus_HBL": [
+        {
+          "detection": "suspicious",
+          "link": "https:\/\/www.spamhaus.org\/hbl\/"
+        }
+      ],
+      "Triage": {
+        "malware_family": "quasar",
+        "score": "10",
+        "link": "https:\/\/tria.ge\/reports\/261128-z7dfmsey6s\/",
+        "tags": [
+          "family:quasar",
+          "botnet:ok365 client",
+          "discovery",
+          "execution",
+          "persistence",
+          "spyware",
+          "trojan"
+        ],
+        "signatures": [
+          {
+            "signature": "Family: Quasar RAT",
+            "score": "10"
+          },
+          {
+            "signature": "Quasar payload",
+            "score": "10"
+          },
+          {
+            "signature": "Executes dropped EXE",
+            "score": "7"
+          },
+          {
+            "signature": "Reads the TCP\/IP host and domain name from the registry",
+            "score": "3"
+          },
+          {
+            "signature": "Scheduled Task\/Job: Scheduled Task",
+            "score": null
+          },
+          {
+            "signature": "Suspicious use of AdjustPrivilegeToken",
+            "score": null
+          },
+          {
+            "signature": "Suspicious use of SetWindowsHookEx",
+            "score": null
+          },
+          {
+            "signature": "Suspicious use of WriteProcessMemory",
+            "score": null
+          },
+          {
+            "signature": "Uses Task Scheduler COM API",
+            "score": null
+          }
+        ],
+        "malware_config": [
+          {
+            "extraction": "c2",
+            "family": "quasar",
+            "c2": "99ok.studio:8080"
+          },
+          {
+            "extraction": "c2",
+            "family": "quasar",
+            "c2": "www.99ok.studio:8080"
+          }
+        ]
+      },
+      "UnpacMe": [
+        {
+          "sha256_hash": "d273dc11e8913938df75e700065edff6d8606f3adfb251c08e4ab506a162b5cc",
+          "md5_hash": "674bfb26e329174936f0b2b8926a18ca",
+          "sha1_hash": "0588d44e7d334b9f486cd75b4d5d7ea159c493e5",
+          "detections": [
+            "QuasarRAT",
+            "cn_utf8_windows_terminal",
+            "INDICATOR_SUSPICIOUS_Binary_References_Browsers",
+            "INDICATOR_SUSPICIOUS_EXE_NoneWindowsUA",
+            "INDICATOR_SUSPICIOUS_GENInfoStealer",
+            "MAL_QuasarRAT_May19_1",
+            "malware_windows_xrat_quasarrat",
+            "MALWARE_Win_QuasarStealer",
+            "win_quasar_rat_client",
+            "win_quasarrat_j2"
+          ],
+          "link": "https:\/\/www.unpac.me\/results\/ce943b41-9941-4faf-b01a-569e89db5237\/"
+        }
+      ],
+      "VMRay": {
+        "verdict": "malicious",
+        "malware_family": "QuasarRAT",
+        "report_link": "https:\/\/www.vmray.com\/analyses\/_mb\/d273dc11e891\/report\/overview.html"
+      },
+      "YOROI_YOMI": {
+        "detection": "iSpy Keylogger",
+        "score": "1.00"
+      },
+      "vxCube": {
+        "verdict": "malware2",
+        "maliciousness": "100",
+        "behaviour": [
+          {
+            "threat_level": "malicious",
+            "rule": "Enabling autorun by creating a file"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating a window"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating synchronization primitives"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating a file in the %AppData% subdirectories"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Launching a process"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Enabling the 'hidden' option for recently created files"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating a process from a recently created file"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Creating a file"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "DNS request"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Connection attempt"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Sending a custom TCP request"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Setting a keyboard event handler"
+          },
+          {
+            "threat_level": "neutral",
+            "rule": "Launching a service"
+          }
+        ]
+      }
+    }
+  },
+  "submission": {
+    "reporter": "burger403",
+    "anonymous": false,
+    "origin_country": "DE"
+  },
+  "sources": [
+    "MalwareBazaar (abuse.ch)"
+  ],
+  "first_seen": "2026-11-28T21:20:38Z",
+  "last_seen": null
+}
